@@ -2,13 +2,49 @@
 
 API REST para um sistema de gerenciamento de tarefas, permitindo a criação e organização de projetos, tarefas e responsáveis.
 
-## Tecnologias Utilizadas
+## Tecnologias utilizadas
 
 - **Java 17**
 - **Spring Boot**
 - **Spring Data JPA**
 - **PostgreSQL**
 - **Maven**
+
+## Endpoints
+
+| Método | Rota | Descrição |
+| ------ | ---- | --------- |
+| `POST` | `/projetos` | Cadastrar um projeto |
+| `GET` | `/projetos` | Listar projetos |
+| `POST` | `/responsaveis` | Cadastrar um responsável |
+| `GET` | `/responsaveis` | Listar responsáveis |
+| `POST` | `/tarefas` | Criar uma tarefa |
+| `GET` | `/tarefas` | Listar tarefas (filtros opcionais: `status` e `projetoId`) |
+| `GET` | `/tarefas/{id}` | Buscar tarefa por ID |
+| `PUT` | `/tarefas/{id}` | Atualizar tarefa |
+| `DELETE` | `/tarefas/{id}` | Remover tarefa (resposta `204 No Content`) |
+
+Status possíveis da tarefa: `NOVA`, `EM_ANDAMENTO`, `CONCLUIDA`, `CANCELADA`. Prioridade: por exemplo `ALTA` e `MEDIA`.
+
+## Testes
+
+Ainda não há testes automatizados neste repositório.
+
+## Estrutura do projeto
+
+```
+src/main/java/com/eventoapp/projeto_ge_tarefas
+├── controller/   # ProjetoController, ResponsavelControlle, TarefaController, TratamentoErroGlobal
+├── domain/       # Projeto, Responsavel, Tarefa, Prioridade, StatusTarefa, RecursoNaoEncontradoException
+├── repository/   # ProjetoRepository, ResponsavelRepository, TarefaRepository
+└── service/      # ProjetoService, ResponsavelService, TarefaService
+```
+
+## Estado atual do repositório
+
+> **Atenção:** este repositório contém apenas o código-fonte em `src/main/java` e este README. **Não há `pom.xml`, classe principal (`@SpringBootApplication`), `src/main/resources/application.properties` nem testes.** Por isso, o projeto **não compila nem executa** a partir deste repositório como ele está hoje — os comandos da seção "Como Executar o Projeto" abaixo pressupõem esses arquivos, que precisam ser adicionados primeiro.
+>
+> Por esse motivo, **não foram criados Dockerfile nem CI** neste PR: não há build Maven para containerizar ou testar. Próximos passos sugeridos: adicionar o `pom.xml` (Spring Boot, Java 17, `spring-boot-starter-web`, `spring-boot-starter-data-jpa` e driver PostgreSQL), a classe principal e o `application.properties` com a configuração do banco.
 
 ## Como Executar o Projeto
 
@@ -96,6 +132,7 @@ Com um projeto e um responsável, podemos criar a tarefa.
       }
     }
     ```
+
 3.  Clique em **Send**.
 4.  **Verificação:** A resposta será `201 Created`. **Anote o `id` da tarefa**.
 
